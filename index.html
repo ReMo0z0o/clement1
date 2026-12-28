@@ -592,8 +592,8 @@ html:not(.js) .vue,html:not(.js) .tabs,html:not(.js) .top{display:none}
 .chnav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;transition:background .3s,color .3s}
 .chnav [aria-current]{background:var(--fill);color:var(--on)}
 @media(min-width:921px){.chnav{top:60px}}
-/* sur téléphone, les étapes et le soleil partagent la même barre */
-@media(max-width:920px){.chnav{top:0;z-index:51;width:calc(100% - 140px);background:none;pointer-events:none}.chnav div{padding:5px 32px 5px var(--gut);pointer-events:auto;mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}}
+/* sur téléphone, le soleil s'efface quand les étapes arrivent en haut : elles prennent toute la largeur */
+@media(max-width:920px){.sky{transition:opacity .25s}.etapes .sky{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}.chnav{top:0;z-index:51;background:none;pointer-events:none}.chnav div{padding:5px 32px 5px var(--gut);pointer-events:auto;mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}}
 @media(min-width:900px){.chc{width:calc((min(1200px,100vw - 2*var(--gut)) - 70px)/6)}}
 /* chapitres */
 .chap{padding-bottom:clamp(40px,6vw,80px)}
@@ -2008,7 +2008,7 @@ addEventListener('click',e=>{let b;if(b=e.target.closest('[data-hint]')){$('#q')
 
 /* ---- écrans : Voyage, Organiser, Sur place, Chercher ---- */
 let view='';const VUES=['voyage','organiser','auj','chercher'],pos={},bar=$('#bar'),tabs=$('#tabs');
-const ambiance=()=>{const v=$('#'+view),seuil=view==='organiser'||view==='voyage'&&$('#chnav').parentElement.getBoundingClientRect().top<70?135:60;let p=v.dataset.p||'matin',c=null;for(const s of $$('[data-p]',v))if(s.offsetParent&&s.getBoundingClientRect().top<=seuil)c=s;p=(c||$('[data-p]',v)||v).dataset.p||p;
+const ambiance=()=>{const en=$('.chnav').getBoundingClientRect();document.documentElement.classList.toggle('etapes',view==='voyage'&&en.top<54&&en.bottom>6);const v=$('#'+view),seuil=view==='organiser'||view==='voyage'&&innerWidth>920&&en.top<70?135:60;let p=v.dataset.p||'matin',c=null;for(const s of $$('[data-p]',v))if(s.offsetParent&&s.getBoundingClientRect().top<=seuil)c=s;p=(c||$('[data-p]',v)||v).dataset.p||p;
  const st=scrollY>innerHeight*.7||view!=='voyage',k=p+st;if(bar.dataset.k!==k){bar.dataset.k=k;bar.className=`top p-${p}${st?' stuck':''}`;tabs.className=`tabs p-${p}`;$$('.sous-nav').forEach(n=>n.className=`sous-nav p-${p}`);$('.chnav').className=`chnav p-${p}`}};
 const montre=(v,keep)=>{if(v===view)return;if(view)pos[view]=scrollY;view=v;VUES.forEach(x=>$('#'+x).classList.toggle('on',x===v));$$('[data-v]').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.dataset.v=v;
  if(v==='auj')drawAuj();if(v==='chercher'){chercher();if(matchMedia('(hover:hover)').matches)$('#q').focus({preventScroll:true})}
@@ -2018,7 +2018,7 @@ const aller=(h,pop)=>{if(fiche)ferme(1);petit();const id=h.replace(/^#/,'')||'vo
  if(id!==v){const j=/^jour-(\d+)$/.exec(id);if(j){const i=DAYS.findIndex(d=>d.d==j[1]);if(!opened.has('jr-'+i)){setFold('jr-'+i,true);const f=$('#f-jr-'+i+' .in');if(!f.children.length)f.innerHTML=jourDetail(i)}}
   else if(e.classList.contains('acc')&&!opened.has('a-'+id))setFold('a-'+id,true);else if(e.classList.contains('lr')){const f='leg'+(id.slice(-1)-1)+'-org';if(!opened.has(f))setFold(f,true)}
   for(let p=e.parentElement?.closest('.acc');p;p=p.parentElement?.closest('.acc'))if(!opened.has('a-'+p.id))setFold('a-'+p.id,true);
-  const go=()=>{const m=v==='voyage'?(e.classList.contains('chap')?$('#chnav').offsetHeight+$('#bar').offsetHeight-2:id==='carnet'||id==='odyssee'?0:60):$('.sous-nav',$('#'+v))?122:70;scrollTo({top:e.getBoundingClientRect().top+scrollY-m,behavior:'instant'})};go();requestAnimationFrame(go);setTimeout(go,calm?0:430)}
+  const go=()=>{const m=v==='voyage'?(e.classList.contains('chap')?$('#chnav').offsetHeight+(innerWidth>920?$('#bar').offsetHeight:0)-2:id==='carnet'||id==='odyssee'?0:60):$('.sous-nav',$('#'+v))?122:70;scrollTo({top:e.getBoundingClientRect().top+scrollY-m,behavior:'instant'})};go();requestAnimationFrame(go);setTimeout(go,calm?0:430)}
  if(!pop)try{history.pushState(null,'','#'+id)}catch{}ambiance()};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();aller(a.getAttribute('href'))});
 addEventListener('popstate',()=>{if(pasPop){pasPop=0;return}if(fiche){ferme(1);return}aller(location.hash||'#voyage',1)});
