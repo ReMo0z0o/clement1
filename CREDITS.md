@@ -82,3 +82,8 @@ Copies réduites. Chaque photo appartient à son auteur ou à son site.
 | tawan.jpg | Koh Chang Tour | https://koh-chang-tour.ru/ |
 | hgem.jpg | Readme.me | https://en.readme.me/p/40575 |
 | hsbar.jpg | Thailand Tours | https://www.thailand-tours.se/thailand/koh-kood/hotell/high-season-pool-villa-spa/ |
+| wang.jpg | thewangyaowarat.com | https://www.thewangyaowarat.com/ |
+| wang2.jpg | thewangyaowarat.com | https://www.thewangyaowarat.com/en/room |
+| wang3.jpg | thewangyaowarat.com | https://www.thewangyaowarat.com/en/room |
+| wang4.jpg | thewangyaowarat.com | https://www.thewangyaowarat.com/en/gallery |
+| yaowarat2.jpg | Christophe95, CC BY-SA 4.0, Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Yaowarat_Road_at_night.jpg |
